@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/spacing_xs"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvChatSender"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_xxs"
+        android:text="SlotSaloon Concierge"
+        android:textColor="@color/accent_gold"
+        android:textSize="@dimen/text_size_caption"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvChatMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card_obsidian"
+        android:maxWidth="280dp"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingVertical="@dimen/spacing_sm"
+        android:text="Message body"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_body" />
+</LinearLayout>
