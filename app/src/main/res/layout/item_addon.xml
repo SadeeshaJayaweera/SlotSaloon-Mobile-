@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    android:background="@drawable/bg_card_obsidian"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/spacing_md">
+
+    <CheckBox
+        android:id="@+id/cbAddon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="@color/accent_gold" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvAddonName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Olaplex No.1 &amp; No.2 Bond Multiplier"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAddonDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rebuilds broken disulfide bonds during chemical service."
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_caption" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAddonPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+ LKR 1,800.00"
+        android:textColor="@color/accent_gold"
+        android:textSize="@dimen/text_size_body"
+        android:textStyle="bold" />
+</LinearLayout>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    android:background="@drawable/bg_card_obsidian"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/spacing_md">
+
+    <!-- Avatar circle -->
+    <TextView
+        android:id="@+id/tvStaffAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_card_obsidian"
+        android:gravity="center"
+        android:text="RP"
+        android:textColor="@color/accent_gold"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvStaffName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Roshan Perera"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_subheading"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvStaffRole"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Senior Master Stylist"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_caption" />
+
+        <TextView
+            android:id="@+id/tvStaffRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:text="★ 4.9 (128 reviews)"
+            android:textColor="@color/accent_gold"
+            android:textSize="@dimen/text_size_caption" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvStaffCommission"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="40% Comm"
+        android:textColor="@color/primary_amber_light"
+        android:textSize="@dimen/text_size_caption"
+        android:textStyle="bold" />
+</LinearLayout>
