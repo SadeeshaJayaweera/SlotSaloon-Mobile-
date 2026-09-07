@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian"
+    android:padding="@dimen/spacing_md">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Health Screening &amp; Digital Waiver"
+            android:textColor="@color/accent_gold"
+            android:textSize="@dimen/text_size_subheading"
+            android:textStyle="bold" />
+
+        <!-- 48-Hour Patch Test Banner -->
+        <LinearLayout
+            android:id="@+id/llPatchTestWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_card_obsidian"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ 48-Hour Allergy Patch Test Required"
+                android:textColor="@color/status_warning"
+                android:textSize="@dimen/text_size_body"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxs"
+                android:text="For chemical hair colors and bleach, an in-salon skin patch test must be performed 48 hours prior to your appointment to verify absence of PPD allergy."
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <CheckBox
+                android:id="@+id/cbPatchTestAcknowledged"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:buttonTint="@color/status_warning"
+                android:text="I acknowledge the 48-hour patch test requirement."
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_caption" />
+        </LinearLayout>
+
+        <!-- Screening Questions -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="Intake Questionnaire"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:background="@drawable/bg_card_obsidian"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Have you had any allergic reaction to hair color, henna, or bleach?"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <RadioGroup
+                android:id="@+id/rgAllergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbAllergyNo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent_gold"
+                    android:checked="true"
+                    android:text="No Reaction"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/rbAllergyYes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_lg"
+                    android:buttonTint="@color/status_error"
+                    android:text="Yes (Reaction)"
+                    android:textColor="@color/status_error" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Digital Signature Waiver -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="Digital Stylus / Finger Signature"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:text="Sign below to authorize chemical services and confirm medical disclosure."
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_caption" />
+
+        <com.slotsaloon.mobile.ui.views.SignaturePadView
+            android:id="@+id/signaturePad"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:background="@drawable/bg_card_obsidian" />
+
+        <Button
+            android:id="@+id/btnClearSignature"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:background="@drawable/bg_card_obsidian"
+            android:text="Clear Signature"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_caption" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
