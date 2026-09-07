@@ -15,17 +15,46 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header -->
-            <TextView
-                android:id="@+id/tvSalonTitle"
-                android:layout_width="wrap_content"
+            <!-- Salon Top Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="The Crown Saloon — Flagship"
-                android:textColor="@color/accent_gold"
-                android:textSize="@dimen/text_size_title"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <!-- KPI Row -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvSalonTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="The Crown Saloon"
+                        android:textColor="@color/accent_gold"
+                        android:textSize="@dimen/text_size_headline"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Colombo Flagship • Enterprise Edition"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_caption" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSettings"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_obsidian"
+                    android:text="⚙️"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <!-- KPI Summary Cards -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -43,7 +72,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Today's Revenue"
+                        android:text="Total Revenue"
                         android:textColor="@color/text_secondary"
                         android:textSize="@dimen/text_size_caption" />
 
@@ -52,7 +81,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="LKR 48,500"
+                        android:text="LKR 48,500.00"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_size_title"
                         android:textStyle="bold" />
@@ -73,7 +102,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Booked Slots"
+                        android:text="Active Appointments"
                         android:textColor="@color/text_secondary"
                         android:textSize="@dimen/text_size_caption" />
 
@@ -82,14 +111,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="14 Appointments"
+                        android:text="5 Bookings"
                         android:textColor="@color/status_success"
-                        android:textSize="@dimen/text_size_subheading"
+                        android:textSize="@dimen/text_size_title"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Action Buttons -->
+            <!-- Primary Action Buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -99,11 +128,12 @@
                 <Button
                     android:id="@+id/btnNewBookingWizard"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_primary_amber"
-                    android:text="Smart Booking"
+                    android:text="✨ Smart Booking Wizard"
                     android:textColor="@color/bg_obsidian"
+                    android:textSize="@dimen/text_size_body"
                     android:textStyle="bold" />
 
                 <View
@@ -113,28 +143,96 @@
                 <Button
                     android:id="@+id/btnAiConcierge"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_card_obsidian"
-                    android:text="AI Concierge 🤖"
-                    android:textColor="@color/accent_gold" />
+                    android:text="🤖 AI Concierge"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="@dimen/text_size_body"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Appointment Timeline List -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Management Quick Navigation Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnNavStaff"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_obsidian"
+                    android:text="Stylists"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_caption" />
+
+                <View
+                    android:layout_width="@dimen/spacing_xs"
+                    android:layout_height="0dp" />
+
+                <Button
+                    android:id="@+id/btnNavServices"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_obsidian"
+                    android:text="Services"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_caption" />
+
+                <View
+                    android:layout_width="@dimen/spacing_xs"
+                    android:layout_height="0dp" />
+
+                <Button
+                    android:id="@+id/btnNavBilling"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_obsidian"
+                    android:text="Ledger"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_caption" />
+            </LinearLayout>
+
+            <!-- Appointment Timeline Feed -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_lg"
-                android:text="Live Appointment Schedule"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_size_subheading"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Live Salon Appointments"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_subheading"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnQuickWalkIn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/btn_primary_amber"
+                    android:paddingHorizontal="@dimen/spacing_sm"
+                    android:text="+ Walk-In"
+                    android:textColor="@color/bg_obsidian"
+                    android:textSize="@dimen/text_size_caption"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAppointments"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm" />
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:clipToPadding="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
