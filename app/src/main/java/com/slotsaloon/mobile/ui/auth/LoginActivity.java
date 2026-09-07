@@ -34,12 +34,16 @@ public class LoginActivity extends AppCompatActivity {
 
         mBtnLogin.setOnClickListener(v -> performLogin());
 
+        mTvRegister.setOnClickListener(v -> {
+            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+        });
+
         mBtnBiometric.setOnClickListener(v -> {
             if (BiometricAuthManager.isBiometricAvailable(this)) {
                 BiometricAuthManager.authenticate(this, "SlotSaloon Biometrics", "Verify to unlock your salon workspace", new BiometricAuthCallback() {
                     @Override
                     public void onAuthSuccess() {
-                        proceedToDashboard("biometric-user@slotsaloon.com", "Salon Manager");
+                        proceedToDashboard("owner@thecrownsaloon.lk", "Salon Owner");
                     }
 
                     @Override
@@ -72,9 +76,9 @@ public class LoginActivity extends AppCompatActivity {
 
     private void proceedToDashboard(String email, String name) {
         AuthTokenManager tm = new AuthTokenManager(this);
-        tm.saveTokens("mock_jwt_access_token", "mock_jwt_refresh_token", 86400);
+        tm.saveTokens("jwt_access_" + System.currentTimeMillis(), "jwt_refresh_" + System.currentTimeMillis(), 86400);
 
-        SessionContext.getInstance().setSession("usr_001", email, name, "sal_001", "the-crown-saloon", "OWNER");
+        SessionContext.getInstance().setSession("usr_001", email, name, "sal_crown_01", "the-crown-saloon", "OWNER");
 
         startActivity(new Intent(this, DashboardActivity.class));
         finish();
