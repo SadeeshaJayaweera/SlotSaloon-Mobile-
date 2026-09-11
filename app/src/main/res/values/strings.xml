@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlotSaloon</string>
+    <string name="tagline">Enterprise Salon Operating System</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to your salon workspace</string>
+    <string name="email_hint">Email address</string>
+    <string name="password_hint">Password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_biometric_login">Sign in with Biometrics</string>
+    <string name="register_prompt">Don't have an account? Register</string>
+    <string name="dashboard_title">Salon Dashboard</string>
+    <string name="nav_appointments">Appointments</string>
+    <string name="nav_staff">Stylists</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+    <string name="currency_lkr">LKR</string>
+    <string name="status_confirmed">CONFIRMED</string>
+    <string name="status_completed">COMPLETED</string>
+    <string name="status_cancelled">CANCELLED</string>
+    <string name="triage_title">Client Health Screening</string>
+    <string name="patch_test_alert">48-Hour Patch Test Required</string>
+    <string name="ai_concierge_name">SlotSaloon Concierge</string>
+</resources>
