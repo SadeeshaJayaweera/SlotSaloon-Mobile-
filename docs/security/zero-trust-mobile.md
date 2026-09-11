@@ -1,2 +1,4 @@
 # Zero-Trust Mobile Security Architecture — SlotSaloon Android
 Specification for Android KeyStore, AES-256-GCM envelope encryption, and local tamper-evident audit ledger.
+### Section 2: Zero-Trust Mobile Defense In Depth
+Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
