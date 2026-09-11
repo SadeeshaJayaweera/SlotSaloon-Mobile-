@@ -18,3 +18,5 @@ public class KeyRotationPolicy {
 // Manages crypto policy rule for key versioning and lifespan parameters.
 // Key Rotation Config Rule #8
 // Manages crypto policy rule for key versioning and lifespan parameters.
+// Key Rotation Config Rule #9
+// Manages crypto policy rule for key versioning and lifespan parameters.
