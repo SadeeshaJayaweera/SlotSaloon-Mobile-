@@ -7,3 +7,5 @@ public class AuditTaxonomy {
     public static final String EVT_KEY_ROTATION = "SEC_EVT_1004";
     public static final String EVT_PII_ACCESSED = "SEC_EVT_1005";
 }
+// Taxonomy Event Definition #2
+// Defines mobile event code SEC_EVT_1002 for audit verification.
