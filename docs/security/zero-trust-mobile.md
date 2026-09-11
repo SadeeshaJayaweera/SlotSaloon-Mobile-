@@ -4,3 +4,5 @@ Specification for Android KeyStore, AES-256-GCM envelope encryption, and local t
 Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
 ### Section 3: Zero-Trust Mobile Defense In Depth
 Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
+### Section 4: Zero-Trust Mobile Defense In Depth
+Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
