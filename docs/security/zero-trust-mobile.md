@@ -10,3 +10,5 @@ Details hardware-backed key storage, TLS certificate pinning, and Merkle audit t
 Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
 ### Section 6: Zero-Trust Mobile Defense In Depth
 Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
+### Section 7: Zero-Trust Mobile Defense In Depth
+Details hardware-backed key storage, TLS certificate pinning, and Merkle audit trails.
