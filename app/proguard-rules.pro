@@ -1,0 +1,15 @@
+## ProGuard and R8 optimization rules for SlotSaloon Mobile
+-keepattributes Signature
+-keepattributes *Annotation*
+
+# Keep Domain Entities and Room Data Objects
+-keep class com.slotsaloon.mobile.data.entity.** { *; }
+-keep class com.slotsaloon.mobile.data.model.** { *; }
+-keep class com.slotsaloon.mobile.security.crypto.** { *; }
+-keep class com.slotsaloon.mobile.triage.model.** { *; }
+-keep class com.slotsaloon.mobile.scheduling.model.** { *; }
+
+# Keep Retrofit & Gson models
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
