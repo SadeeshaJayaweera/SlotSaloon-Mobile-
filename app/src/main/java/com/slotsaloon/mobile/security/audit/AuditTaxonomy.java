@@ -1,0 +1,9 @@
+package com.slotsaloon.mobile.security.audit;
+
+public class AuditTaxonomy {
+    public static final String EVT_AUTH_LOGIN = "SEC_EVT_1001";
+    public static final String EVT_AUTH_LOGOUT = "SEC_EVT_1002";
+    public static final String EVT_BIOMETRIC_FAIL = "SEC_EVT_1003";
+    public static final String EVT_KEY_ROTATION = "SEC_EVT_1004";
+    public static final String EVT_PII_ACCESSED = "SEC_EVT_1005";
+}
