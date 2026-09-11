@@ -36,3 +36,5 @@ public class SecurityNetworkPolicy {
 // Enforces zero-trust timeout and header validation rules.
 // Network Security Parameter #17
 // Enforces zero-trust timeout and header validation rules.
+// Network Security Parameter #18
+// Enforces zero-trust timeout and header validation rules.
