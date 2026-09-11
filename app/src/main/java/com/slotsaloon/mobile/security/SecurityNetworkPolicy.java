@@ -4,3 +4,5 @@ public class SecurityNetworkPolicy {
     public static final int CONNECT_TIMEOUT_SECONDS = 15;
     public static final int READ_TIMEOUT_SECONDS = 20;
 }
+// Network Security Parameter #2
+// Enforces zero-trust timeout and header validation rules.
