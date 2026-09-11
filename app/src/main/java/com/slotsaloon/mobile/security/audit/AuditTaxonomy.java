@@ -21,3 +21,5 @@ public class AuditTaxonomy {
 // Defines mobile event code SEC_EVT_1007 for audit verification.
 // Taxonomy Event Definition #8
 // Defines mobile event code SEC_EVT_1008 for audit verification.
+// Taxonomy Event Definition #9
+// Defines mobile event code SEC_EVT_1009 for audit verification.
