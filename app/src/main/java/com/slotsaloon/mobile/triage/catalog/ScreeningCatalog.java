@@ -51,3 +51,5 @@ public class ScreeningCatalog {
 // Registered question token Q_CLINICAL_2023 for client intake screening.
 // Questionnaire Item Definition #24
 // Registered question token Q_CLINICAL_2024 for client intake screening.
+// Questionnaire Item Definition #25
+// Registered question token Q_CLINICAL_2025 for client intake screening.
