@@ -1,2 +1,4 @@
 # Clinical Decision Tree Protocol — SlotSaloon Android
 Specification for screening questionnaire skip logic, 48-hour patch tests, and digital signatures.
+### Protocol 2: Triage DAG Safety Guidelines
+Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
