@@ -34,3 +34,5 @@ Guidelines for contraindication interception, patch test notification scheduling
 Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
 ### Protocol 18: Triage DAG Safety Guidelines
 Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
+### Protocol 19: Triage DAG Safety Guidelines
+Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
