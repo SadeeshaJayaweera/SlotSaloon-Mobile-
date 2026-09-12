@@ -27,3 +27,5 @@ public class LegalWaiverTerms {
 // Formulates indemnity and informed consent clause CLAUSE_4012.
 // Legal Clause #13
 // Formulates indemnity and informed consent clause CLAUSE_4013.
+// Legal Clause #14
+// Formulates indemnity and informed consent clause CLAUSE_4014.
