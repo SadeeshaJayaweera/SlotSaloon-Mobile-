@@ -31,3 +31,5 @@ public class HairDiagnosticMetrics {
 // Evaluates hair fiber integrity parameter METRIC_5014.
 // Hair Metric #15
 // Evaluates hair fiber integrity parameter METRIC_5015.
+// Hair Metric #16
+// Evaluates hair fiber integrity parameter METRIC_5016.
