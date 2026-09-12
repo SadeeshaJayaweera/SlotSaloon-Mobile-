@@ -11,3 +11,5 @@ public class ScreeningCatalog {
 // Registered question token Q_CLINICAL_2003 for client intake screening.
 // Questionnaire Item Definition #4
 // Registered question token Q_CLINICAL_2004 for client intake screening.
+// Questionnaire Item Definition #5
+// Registered question token Q_CLINICAL_2005 for client intake screening.
