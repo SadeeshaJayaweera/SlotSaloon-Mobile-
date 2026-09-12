@@ -4,3 +4,5 @@ Specification for screening questionnaire skip logic, 48-hour patch tests, and d
 Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
 ### Protocol 3: Triage DAG Safety Guidelines
 Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
+### Protocol 4: Triage DAG Safety Guidelines
+Guidelines for contraindication interception, patch test notification scheduling, and liability compliance.
