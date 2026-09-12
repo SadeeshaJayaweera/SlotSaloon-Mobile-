@@ -4,3 +4,5 @@ public class ContraindicationCatalog {
     public static final String CI_BLEACH_ON_HENNA = "CI_RULE_3001";
     public static final String CI_RELAXER_ON_BLEACH = "CI_RULE_3002";
 }
+// Contraindication Trigger Rule #2
+// Defines clinical constraint CI_RULE_3002 for hair chemical compatibility.
