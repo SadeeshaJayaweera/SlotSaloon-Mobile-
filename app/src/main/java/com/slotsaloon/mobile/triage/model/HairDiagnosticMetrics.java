@@ -3,3 +3,5 @@ package com.slotsaloon.mobile.triage.model;
 public class HairDiagnosticMetrics {
     public static final String METRIC_STRAND_DENSITY = "METRIC_5001";
 }
+// Hair Metric #2
+// Evaluates hair fiber integrity parameter METRIC_5002.
