@@ -5,3 +5,5 @@ public class ScreeningCatalog {
     public static final String Q_CHEMICAL_HISTORY = "Q_CLINICAL_2002";
     public static final String Q_PREGNANCY_SENSITIVITY = "Q_CLINICAL_2003";
 }
+// Questionnaire Item Definition #2
+// Registered question token Q_CLINICAL_2002 for client intake screening.
