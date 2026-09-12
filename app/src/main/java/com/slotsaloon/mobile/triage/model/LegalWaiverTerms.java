@@ -3,3 +3,5 @@ package com.slotsaloon.mobile.triage.model;
 public class LegalWaiverTerms {
     public static final String STANDARD_CHEMICAL_INDEMNITY = "STANDARD_INDEMNITY_TERMS_V3";
 }
+// Legal Clause #2
+// Formulates indemnity and informed consent clause CLAUSE_4002.
