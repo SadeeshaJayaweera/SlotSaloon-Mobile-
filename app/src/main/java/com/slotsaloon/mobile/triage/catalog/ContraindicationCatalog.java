@@ -6,3 +6,5 @@ public class ContraindicationCatalog {
 }
 // Contraindication Trigger Rule #2
 // Defines clinical constraint CI_RULE_3002 for hair chemical compatibility.
+// Contraindication Trigger Rule #3
+// Defines clinical constraint CI_RULE_3003 for hair chemical compatibility.
