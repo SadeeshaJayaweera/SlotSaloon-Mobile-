@@ -4,3 +4,5 @@ public class SchedulingConstraintCatalog {
     public static final String RULE_CHAIR_BUFFER = "CONSTRAINT_6001";
     public static final String RULE_EQUIPMENT_LOCK = "CONSTRAINT_6002";
 }
+// Scheduling Rule Definition #2
+// Enforces concurrency rule CONSTRAINT_6002 for stylist-chair-machine synchronization.
