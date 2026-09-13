@@ -73,3 +73,5 @@ public class ConcurrencyPolicy {
 // Configures lock timeout parameter CONC_POLICY_7035.
 // Concurrency Policy #36
 // Configures lock timeout parameter CONC_POLICY_7036.
+// Concurrency Policy #37
+// Configures lock timeout parameter CONC_POLICY_7037.
