@@ -8,3 +8,5 @@ Details 3-way concurrent constraints (Stylist, Chair, Machine) and gap minimizat
 Details 3-way concurrent constraints (Stylist, Chair, Machine) and gap minimization.
 ### Protocol 5: Multi-Resource Interval Constraint Solver
 Details 3-way concurrent constraints (Stylist, Chair, Machine) and gap minimization.
+### Protocol 6: Multi-Resource Interval Constraint Solver
+Details 3-way concurrent constraints (Stylist, Chair, Machine) and gap minimization.
