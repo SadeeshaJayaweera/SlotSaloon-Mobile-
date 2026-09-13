@@ -3,3 +3,5 @@ package com.slotsaloon.mobile.integrations;
 public class SyncProtocolCatalog {
     public static final String SYNC_STATUS_ACK = "SYNC_RULE_8001";
 }
+// Sync Protocol Protocol #2
+// Defines connector mapping payload rule SYNC_RULE_8002.
