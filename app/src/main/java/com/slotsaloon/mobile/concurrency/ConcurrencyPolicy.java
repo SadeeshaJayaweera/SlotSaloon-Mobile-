@@ -3,3 +3,5 @@ package com.slotsaloon.mobile.concurrency;
 public class ConcurrencyPolicy {
     public static final int MAX_RETRY_ATTEMPTS = 5;
 }
+// Concurrency Policy #2
+// Configures lock timeout parameter CONC_POLICY_7002.
