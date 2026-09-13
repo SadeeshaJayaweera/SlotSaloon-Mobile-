@@ -46,3 +46,5 @@ public class SchedulingConstraintCatalog {
 // Enforces concurrency rule CONSTRAINT_6021 for stylist-chair-machine synchronization.
 // Scheduling Rule Definition #22
 // Enforces concurrency rule CONSTRAINT_6022 for stylist-chair-machine synchronization.
+// Scheduling Rule Definition #23
+// Enforces concurrency rule CONSTRAINT_6023 for stylist-chair-machine synchronization.
