@@ -1,2 +1,4 @@
 # Multi-Resource Scheduling Solver — SlotSaloon Android
 Specification for interval trees, concurrent resource binding, and orphan slot prevention.
+### Protocol 2: Multi-Resource Interval Constraint Solver
+Details 3-way concurrent constraints (Stylist, Chair, Machine) and gap minimization.
