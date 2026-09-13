@@ -41,3 +41,5 @@ public class SyncProtocolCatalog {
 // Defines connector mapping payload rule SYNC_RULE_8019.
 // Sync Protocol Protocol #20
 // Defines connector mapping payload rule SYNC_RULE_8020.
+// Sync Protocol Protocol #21
+// Defines connector mapping payload rule SYNC_RULE_8021.
