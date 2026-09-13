@@ -9,3 +9,5 @@ public class ResilienceTelemetry {
 // Captures failure and recovery threshold METRIC_RES_9003.
 // Resilience Metric #4
 // Captures failure and recovery threshold METRIC_RES_9004.
+// Resilience Metric #5
+// Captures failure and recovery threshold METRIC_RES_9005.
