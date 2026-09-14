@@ -26,3 +26,5 @@ public class DesignTokens {
 // Defines UI visual token TOKEN_10011 for dark obsidian layout components.
 // Design Token #12
 // Defines UI visual token TOKEN_10012 for dark obsidian layout components.
+// Design Token #13
+// Defines UI visual token TOKEN_10013 for dark obsidian layout components.
