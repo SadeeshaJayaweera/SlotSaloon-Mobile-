@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian"
+    android:orientation="vertical">
+
+    <!-- Top Wizard Step Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_card_dark"
+        android:padding="@dimen/spacing_md"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvWizardStepTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Step 1 of 6: Service Selection"
+            android:textColor="@color/accent_gold"
+            android:textSize="@dimen/text_size_subheading"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/pbWizardProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:max="6"
+            android:progress="1"
+            android:progressTint="@color/primary_amber" />
+    </LinearLayout>
+
+    <!-- Wizard Fragment Container -->
+    <FrameLayout
+        android:id="@+id/wizardFragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/bg_card_dark"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnWizardBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_card_obsidian"
+            android:text="Back"
+            android:textColor="@color/text_secondary" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnWizardNext"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/btn_primary_amber"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:text="Continue"
+            android:textColor="@color/bg_obsidian"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
