@@ -30,3 +30,5 @@ Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contr
 Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
 ### Interaction Pattern 16: Booking Wizard UX
 Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
+### Interaction Pattern 17: Booking Wizard UX
+Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
