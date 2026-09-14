@@ -29,3 +29,5 @@ public class DashboardLayoutConfig {
 // Configures visual elevation and padding metric ELEV_13013.
 // Dashboard Layout Config #14
 // Configures visual elevation and padding metric ELEV_13014.
+// Dashboard Layout Config #15
+// Configures visual elevation and padding metric ELEV_13015.
