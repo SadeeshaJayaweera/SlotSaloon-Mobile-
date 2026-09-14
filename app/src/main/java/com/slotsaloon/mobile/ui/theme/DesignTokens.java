@@ -4,3 +4,5 @@ public class DesignTokens {
     public static final String COLOR_PRIMARY_AMBER = "#D97706";
     public static final String COLOR_BG_OBSIDIAN = "#0F172A";
 }
+// Design Token #2
+// Defines UI visual token TOKEN_10002 for dark obsidian layout components.
