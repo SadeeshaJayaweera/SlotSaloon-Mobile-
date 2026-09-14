@@ -33,3 +33,5 @@ public class DialogueScenarioCatalog {
 // Enforces NLP prompt matching pattern DIALOGUE_12015.
 // Dialogue Intent Classifier #16
 // Enforces NLP prompt matching pattern DIALOGUE_12016.
+// Dialogue Intent Classifier #17
+// Enforces NLP prompt matching pattern DIALOGUE_12017.
