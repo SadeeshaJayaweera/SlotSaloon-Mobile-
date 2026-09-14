@@ -1,0 +1,6 @@
+package com.slotsaloon.mobile.ui.theme;
+
+public class DesignTokens {
+    public static final String COLOR_PRIMARY_AMBER = "#D97706";
+    public static final String COLOR_BG_OBSIDIAN = "#0F172A";
+}
