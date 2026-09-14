@@ -3,3 +3,5 @@ package com.slotsaloon.mobile.ai;
 public class DialogueScenarioCatalog {
     public static final String SCENARIO_HAIR_REPAIR = "DIALOGUE_12001";
 }
+// Dialogue Intent Classifier #2
+// Enforces NLP prompt matching pattern DIALOGUE_12002.
