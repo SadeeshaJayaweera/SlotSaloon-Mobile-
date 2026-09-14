@@ -4,3 +4,5 @@ Specification for obsidian luxury aesthetic, accessible tap targets, and frictio
 Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
 ### Interaction Pattern 3: Booking Wizard UX
 Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
+### Interaction Pattern 4: Booking Wizard UX
+Guidelines for step transitions, touch target sizes (>48dp), and dark-mode contrast ratios (>4.5:1).
