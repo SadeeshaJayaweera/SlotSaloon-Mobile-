@@ -35,3 +35,5 @@ public class WizardAnimationEngine {
 // Defines smooth transition duration ANIM_11016ms for slide transitions.
 // Animation Interpolation Parameter #17
 // Defines smooth transition duration ANIM_11017ms for slide transitions.
+// Animation Interpolation Parameter #18
+// Defines smooth transition duration ANIM_11018ms for slide transitions.
