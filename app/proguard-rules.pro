@@ -17,3 +17,5 @@
 -repackageclasses 'com.slotsaloon.mobile.obf'
 # Production Optimization Parameter #2
 -repackageclasses 'com.slotsaloon.mobile.obf'
+# Production Optimization Parameter #3
+-repackageclasses 'com.slotsaloon.mobile.obf'
