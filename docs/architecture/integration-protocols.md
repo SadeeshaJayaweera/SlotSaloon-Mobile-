@@ -4,3 +4,5 @@ Full specifications for bidirectional sync between SlotSaloon Mobile and third-p
 Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
 ### Protocol 3: Universal PMS Connector Specification
 Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
+### Protocol 4: Universal PMS Connector Specification
+Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
