@@ -13,3 +13,5 @@
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }
+# Production Optimization Parameter #1
+-repackageclasses 'com.slotsaloon.mobile.obf'
