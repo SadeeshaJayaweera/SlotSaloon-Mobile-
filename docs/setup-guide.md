@@ -4,3 +4,5 @@ Prerequisites: JDK 17, Android Studio Hedgehog+, Android SDK 34.
 Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
 ### Section 3: Developer Build & Run Guidelines
 Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
+### Section 4: Developer Build & Run Guidelines
+Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
