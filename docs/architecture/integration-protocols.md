@@ -10,3 +10,5 @@ Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency k
 Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
 ### Protocol 6: Universal PMS Connector Specification
 Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
+### Protocol 7: Universal PMS Connector Specification
+Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
