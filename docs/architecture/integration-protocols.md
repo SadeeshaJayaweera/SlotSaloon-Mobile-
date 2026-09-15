@@ -1,2 +1,4 @@
 # Universal Practice Management System (PMS) Integration Protocols
 Full specifications for bidirectional sync between SlotSaloon Mobile and third-party salon software.
+### Protocol 2: Universal PMS Connector Specification
+Covers Square, Fresha, Phorest, and Mindbody data sync formats and idempotency keys.
