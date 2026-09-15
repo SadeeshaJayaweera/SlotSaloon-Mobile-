@@ -1,0 +1,2 @@
+scripts/run-all-tests.sh: executable
+scripts/verify-room-schema.sh: executable
