@@ -8,3 +8,5 @@ Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
 Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
 ### Section 5: Developer Build & Run Guidelines
 Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
+### Section 6: Developer Build & Run Guidelines
+Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
