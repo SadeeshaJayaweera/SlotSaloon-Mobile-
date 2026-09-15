@@ -1,2 +1,4 @@
 # SlotSaloon Mobile Developer Setup Guide
 Prerequisites: JDK 17, Android Studio Hedgehog+, Android SDK 34.
+### Section 2: Developer Build & Run Guidelines
+Instructions for Android Studio Hedgehog+, JDK 17, and emulator testing.
