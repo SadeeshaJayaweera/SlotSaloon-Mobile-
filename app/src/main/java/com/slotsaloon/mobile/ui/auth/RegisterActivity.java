@@ -2,6 +2,7 @@ package com.slotsaloon.mobile.ui.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -49,25 +50,51 @@ public class RegisterActivity extends AppCompatActivity {
         String email = mEtEmail.getText().toString().trim();
         String password = mEtPassword.getText().toString().trim();
 
-        if (salonName.isEmpty() || ownerName.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Please fill in all required registration fields", Toast.LENGTH_SHORT).show();
+        if (salonName.isEmpty()) {
+            mEtSalonName.setError("Salon name is required");
+            mEtSalonName.requestFocus();
+            return;
+        }
+        if (ownerName.isEmpty()) {
+            mEtOwnerName.setError("Owner name is required");
+            mEtOwnerName.requestFocus();
+            return;
+        }
+        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            mEtEmail.setError("Enter a valid email address");
+            mEtEmail.requestFocus();
+            return;
+        }
+        if (password.length() < 6) {
+            mEtPassword.setError("Password must be at least 6 characters");
+            mEtPassword.requestFocus();
             return;
         }
 
         String salonId = "sal_" + System.currentTimeMillis();
-        String salonSlug = salonName.toLowerCase().replaceAll("[^a-z0-9]", "-");
+        String salonSlug = salonName.toLowerCase().replaceAll("[^a-z0-9]+", "-");
 
         Salon newSalon = new Salon(salonId, salonName, salonSlug, email, "+94 11 000 0000", "#D97706", true);
-        Branch newBranch = new Branch("br_" + System.currentTimeMillis(), salonId,
-                salonName + " - Main Branch", branchAddr.isEmpty() ? "Colombo, Sri Lanka" : branchAddr,
-                "+94 11 000 0000", "Asia/Colombo", 30);
+        Branch newBranch = new Branch(
+                "br_" + System.currentTimeMillis(),
+                salonId,
+                salonName + " - Main Branch",
+                branchAddr.isEmpty() ? "Colombo, Sri Lanka" : branchAddr,
+                "+94 11 000 0000",
+                "Asia/Colombo",
+                30
+        );
 
         SalonRepository repo = SalonRepository.getInstance(this);
-        repo.getBranches().add(newBranch);
+        repo.updateSalon(newSalon);
+        repo.addBranch(newBranch);
 
-        // Store session tokens & context
         AuthTokenManager tm = new AuthTokenManager(this);
-        tm.saveTokens("token_reg_" + System.currentTimeMillis(), "refresh_" + System.currentTimeMillis(), 86400);
+        tm.saveTokens(
+                "token_reg_" + System.currentTimeMillis(),
+                "refresh_" + System.currentTimeMillis(),
+                86400
+        );
 
         SessionContext.getInstance().setSession(
                 "usr_" + System.currentTimeMillis(),
@@ -78,13 +105,14 @@ public class RegisterActivity extends AppCompatActivity {
                 "OWNER"
         );
 
-        // Tamper-evident audit
-        AuditLedger.getInstance(this).recordEvent(
-                "SALON_WORKSPACE_CREATED",
-                email,
-                salonId,
-                "Registered new enterprise salon workspace: " + salonName
-        );
+        try {
+            AuditLedger.getInstance(this).recordEvent(
+                    "SALON_WORKSPACE_CREATED",
+                    email,
+                    salonId,
+                    "Registered new enterprise salon workspace: " + salonName
+            );
+        } catch (Exception ignored) {}
 
         Toast.makeText(this, "Welcome to SlotSaloon, " + ownerName + "!", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(this, DashboardActivity.class);

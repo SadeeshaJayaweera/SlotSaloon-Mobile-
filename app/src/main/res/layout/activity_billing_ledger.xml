@@ -22,6 +22,82 @@
             android:textColor="@color/accent_gold"
             android:textSize="@dimen/text_size_title"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLedgerCountBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_obsidian"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:paddingVertical="4dp"
+            android:text="0 entries"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_caption" />
+    </LinearLayout>
+
+    <!-- Summary KPI Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_obsidian"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gross Booking Value"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <TextView
+                android:id="@+id/tvLedgerGrossRevenue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxs"
+                android:text="LKR 0.00"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_subheading"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="@dimen/spacing_sm"
+            android:layout_height="0dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_obsidian"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Platform Fees Waived"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <TextView
+                android:id="@+id/tvLedgerWaivedFees"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxs"
+                android:text="LKR 0.00"
+                android:textColor="@color/status_success"
+                android:textSize="@dimen/text_size_subheading"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Exemption Banner -->
@@ -34,6 +110,7 @@
         android:padding="@dimen/spacing_md">
 
         <TextView
+            android:id="@+id/tvLedgerBannerTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="🎖 Founding Salon Partner Status"
@@ -42,10 +119,11 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvLedgerBannerSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xs"
-            android:text="Your salon is designated as an early founding partner. All per-booking platform booking fees (LKR 50) are 100% exempted and waived."
+            android:text="Your salon is designated as an early founding partner. All per-booking platform fees (LKR 50) are 100% exempted and waived."
             android:textColor="@color/text_secondary"
             android:textSize="@dimen/text_size_caption" />
     </LinearLayout>
@@ -62,7 +140,8 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvLedgerTransactions"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:padding="@dimen/spacing_md" />
 </LinearLayout>

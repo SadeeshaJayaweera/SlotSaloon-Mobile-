@@ -8,7 +8,7 @@
     <string name="password_hint">Password</string>
     <string name="btn_login">Sign In</string>
     <string name="btn_biometric_login">Sign in with Biometrics</string>
-    <string name="register_prompt">Don't have an account? Register</string>
+    <string name="register_prompt">Don\'t have an account? Register</string>
     <string name="dashboard_title">Salon Dashboard</string>
     <string name="nav_appointments">Appointments</string>
     <string name="nav_staff">Stylists</string>

@@ -19,7 +19,7 @@ public class AddonAdapter extends RecyclerView.Adapter<AddonAdapter.AddonViewHol
         void onAddonToggle(AddOnService addon, boolean isChecked);
     }
 
-    private OnAddonToggleListener mListener;
+    private final OnAddonToggleListener mListener;
 
     public AddonAdapter(List<AddOnService> addons, OnAddonToggleListener listener) {
         mAddons = addons;
@@ -37,20 +37,26 @@ public class AddonAdapter extends RecyclerView.Adapter<AddonAdapter.AddonViewHol
     public void onBindViewHolder(@NonNull AddonViewHolder holder, int position) {
         AddOnService a = mAddons.get(position);
         holder.tvName.setText(a.name);
-        holder.tvDesc.setText(a.description);
+        holder.tvDesc.setText(a.description + " (+" + a.durationMinutes + "m)");
         holder.tvPrice.setText("+ " + CurrencyFormatter.formatLkr(a.priceLkr));
+
+        holder.cbAddon.setOnCheckedChangeListener(null);
         holder.cbAddon.setChecked(a.isSelected);
+        holder.itemView.setBackgroundResource(
+                a.isSelected ? R.drawable.bg_card_selected : R.drawable.bg_card_obsidian
+        );
 
         holder.cbAddon.setOnCheckedChangeListener((buttonView, isChecked) -> {
             a.isSelected = isChecked;
+            holder.itemView.setBackgroundResource(
+                    isChecked ? R.drawable.bg_card_selected : R.drawable.bg_card_obsidian
+            );
             if (mListener != null) {
                 mListener.onAddonToggle(a, isChecked);
             }
         });
 
-        holder.itemView.setOnClickListener(v -> {
-            holder.cbAddon.setChecked(!holder.cbAddon.isChecked());
-        });
+        holder.itemView.setOnClickListener(v -> holder.cbAddon.setChecked(!holder.cbAddon.isChecked()));
     }
 
     @Override

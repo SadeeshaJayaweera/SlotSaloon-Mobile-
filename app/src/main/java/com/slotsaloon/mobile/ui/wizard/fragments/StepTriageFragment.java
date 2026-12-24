@@ -1,5 +1,6 @@
 package com.slotsaloon.mobile.ui.wizard.fragments;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,15 +38,17 @@ public class StepTriageFragment extends Fragment {
 
         mRgAllergy.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbAllergyYes) {
-                Toast.makeText(requireContext(), "⚠️ Caution: Severe allergy reported. Contraindication alert triggered.", Toast.LENGTH_LONG).show();
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("⚠️ Contraindication Alert")
+                        .setMessage("A prior allergic reaction to hair color, henna, or bleach requires an in-salon dermatologist consultation before chemical treatment can be booked.")
+                        .setPositiveButton("Understood", null)
+                        .show();
             }
         });
 
-        // Determine if patch test applies based on service
         if (getActivity() instanceof SmartBookingWizardActivity) {
             SmartBookingWizardActivity act = (SmartBookingWizardActivity) getActivity();
-            boolean patchTest = act.getSelectedService() != null && act.getSelectedService().requiresPatchTest;
-            mLlPatchTest.setVisibility(patchTest ? View.VISIBLE : View.GONE);
+            mLlPatchTest.setVisibility(act.isPatchTestRequired() ? View.VISIBLE : View.GONE);
         }
 
         return view;
@@ -59,12 +62,16 @@ public class StepTriageFragment extends Fragment {
 
         if (getActivity() instanceof SmartBookingWizardActivity) {
             SmartBookingWizardActivity act = (SmartBookingWizardActivity) getActivity();
-            if (act.getSelectedService() != null && act.getSelectedService().requiresPatchTest) {
-                if (!mCbPatchTest.isChecked()) {
-                    Toast.makeText(requireContext(), "Please acknowledge the 48-hour patch test requirement.", Toast.LENGTH_SHORT).show();
-                    return false;
-                }
+            boolean patchTestRequired = act.isPatchTestRequired();
+            if (patchTestRequired && !mCbPatchTest.isChecked()) {
+                Toast.makeText(requireContext(), "Please acknowledge the 48-hour patch test requirement.", Toast.LENGTH_SHORT).show();
+                return false;
             }
+            if (patchTestRequired && !mSignaturePad.hasSignature()) {
+                Toast.makeText(requireContext(), "Please sign the digital waiver below before proceeding.", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            act.setTriageResult(mCbPatchTest.isChecked(), mSignaturePad.exportSignatureBase64());
         }
         return true;
     }

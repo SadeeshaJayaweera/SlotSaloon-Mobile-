@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.slotsaloon.mobile.R;
 import com.slotsaloon.mobile.data.model.AppointmentStatus;
 import com.slotsaloon.mobile.data.model.Booking;
+import com.slotsaloon.mobile.data.repository.SalonRepository;
 import com.slotsaloon.mobile.ui.util.CurrencyFormatter;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -26,7 +27,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         void onBookingClick(Booking booking);
     }
 
-    private OnBookingClickListener mListener;
+    private final OnBookingClickListener mListener;
 
     public BookingAdapter(List<Booking> bookings, OnBookingClickListener listener) {
         mBookings = bookings;
@@ -43,21 +44,31 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
     @Override
     public void onBindViewHolder(@NonNull BookingViewHolder holder, int position) {
         Booking b = mBookings.get(position);
-        holder.tvCustomer.setText(b.customerName);
-        holder.tvService.setText("Stylist: " + b.staffId + " | Ref: " + b.id);
-        holder.tvTime.setText(mDateFormat.format(new Date(b.startTimeMillis)) + " • " +
-                mTimeFormat.format(new Date(b.startTimeMillis)) + " - " + mTimeFormat.format(new Date(b.endTimeMillis)));
+        Context ctx = holder.itemView.getContext();
+        SalonRepository repo = SalonRepository.getInstance(ctx);
+
+        String serviceName = repo.getServiceName(b.serviceId);
+        String staffName = repo.getStaffName(b.staffId);
+
+        holder.tvCustomer.setText(b.customerName != null ? b.customerName : "Walk-In Client");
+        holder.tvService.setText(serviceName + " • " + staffName);
+        holder.tvTime.setText(
+                mDateFormat.format(new Date(b.startTimeMillis)) + " • " +
+                mTimeFormat.format(new Date(b.startTimeMillis)) + " - " +
+                mTimeFormat.format(new Date(b.endTimeMillis))
+        );
         holder.tvPrice.setText(CurrencyFormatter.formatLkr(b.servicePriceLkr));
 
-        holder.tvStatus.setText(b.status != null ? b.status.name() : "CONFIRMED");
-        if (b.status == AppointmentStatus.CONFIRMED) {
-            holder.tvStatus.setTextColor(Color.parseColor("#10B981")); // Emerald green
-        } else if (b.status == AppointmentStatus.COMPLETED) {
-            holder.tvStatus.setTextColor(Color.parseColor("#3B82F6")); // Blue
-        } else if (b.status == AppointmentStatus.CANCELLED) {
-            holder.tvStatus.setTextColor(Color.parseColor("#EF4444")); // Red
+        AppointmentStatus status = b.status != null ? b.status : AppointmentStatus.CONFIRMED;
+        holder.tvStatus.setText(status.name());
+        if (status == AppointmentStatus.CONFIRMED) {
+            holder.tvStatus.setTextColor(Color.parseColor("#10B981"));
+        } else if (status == AppointmentStatus.COMPLETED) {
+            holder.tvStatus.setTextColor(Color.parseColor("#3B82F6"));
+        } else if (status == AppointmentStatus.CANCELLED) {
+            holder.tvStatus.setTextColor(Color.parseColor("#EF4444"));
         } else {
-            holder.tvStatus.setTextColor(Color.parseColor("#F59E0B")); // Amber
+            holder.tvStatus.setTextColor(Color.parseColor("#F59E0B"));
         }
 
         holder.itemView.setOnClickListener(v -> {

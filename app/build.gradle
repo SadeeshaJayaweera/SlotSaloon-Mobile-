@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'com.slotsaloon.mobile'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.slotsaloon.mobile"
         minSdk 26
-        targetSdk 34
+        targetSdk 35
         versionCode 3000
         versionName "3.0.0-enterprise"
 

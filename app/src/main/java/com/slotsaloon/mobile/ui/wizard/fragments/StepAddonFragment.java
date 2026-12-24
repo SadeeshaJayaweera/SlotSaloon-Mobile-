@@ -50,5 +50,12 @@ public class StepAddonFragment extends Fragment {
                 "Neutralizes unwanted yellow brass tones and adds glass-like shine.", 2200.00, 20));
         mAddonsList.add(new AddOnService("add_04", "Intense Collagen Moisture Mask",
                 "Deep hydration repair for damaged hair cuticles.", 1500.00, 15));
+
+        if (getActivity() instanceof SmartBookingWizardActivity) {
+            SmartBookingWizardActivity act = (SmartBookingWizardActivity) getActivity();
+            for (AddOnService a : mAddonsList) {
+                a.isSelected = act.isAddonSelected(a.id);
+            }
+        }
     }
 }

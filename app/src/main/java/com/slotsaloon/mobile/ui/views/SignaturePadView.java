@@ -17,6 +17,7 @@ public class SignaturePadView extends View {
     private final Path mPath = new Path();
     private Bitmap mBitmap;
     private Canvas mCanvas;
+    private boolean mHasSignature = false;
 
     public SignaturePadView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -24,6 +25,7 @@ public class SignaturePadView extends View {
         mPaint.setColor(Color.WHITE);
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeJoin(Paint.Join.ROUND);
+        mPaint.setStrokeCap(Paint.Cap.ROUND);
         mPaint.setStrokeWidth(6f);
     }
 
@@ -47,6 +49,10 @@ public class SignaturePadView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        // Prevent parent NestedScrollView from intercepting signature drawing strokes
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
         float x = event.getX();
         float y = event.getY();
 
@@ -56,6 +62,7 @@ public class SignaturePadView extends View {
                 return true;
             case MotionEvent.ACTION_MOVE:
                 mPath.lineTo(x, y);
+                mHasSignature = true;
                 break;
             case MotionEvent.ACTION_UP:
                 if (mCanvas != null) {
@@ -68,8 +75,13 @@ public class SignaturePadView extends View {
         return true;
     }
 
+    public boolean hasSignature() {
+        return mHasSignature;
+    }
+
     public void clear() {
         mPath.reset();
+        mHasSignature = false;
         if (mBitmap != null) {
             mBitmap.eraseColor(Color.TRANSPARENT);
         }
@@ -77,7 +89,7 @@ public class SignaturePadView extends View {
     }
 
     public String exportSignatureBase64() {
-        if (mBitmap == null) return "";
+        if (mBitmap == null || !mHasSignature) return "";
         ByteArrayOutputStream stream = new ByteArrayOutputStream();
         mBitmap.compress(Bitmap.CompressFormat.PNG, 100, stream);
         return Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP);

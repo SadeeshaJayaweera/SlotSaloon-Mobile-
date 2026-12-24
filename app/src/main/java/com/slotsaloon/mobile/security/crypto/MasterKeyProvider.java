@@ -12,7 +12,7 @@ public class MasterKeyProvider {
         if (sMasterKey == null) {
             sMasterKey = new MasterKey.Builder(context)
                     .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                    .setRequestStrongBoxed(false)
+                    .setRequestStrongBoxBacked(false)
                     .build();
         }
         return sMasterKey;

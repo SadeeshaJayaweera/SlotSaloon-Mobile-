@@ -1,5 +1,6 @@
 package com.slotsaloon.mobile.scheduling.engine;
 
+import com.slotsaloon.mobile.data.model.AppointmentStatus;
 import com.slotsaloon.mobile.data.model.Booking;
 import com.slotsaloon.mobile.scheduling.model.TimeSlot;
 import java.util.ArrayList;
@@ -15,16 +16,21 @@ public class MultiResourceScheduler {
             int totalChairsCount) {
 
         List<TimeSlot> available = new ArrayList<>();
-        long slotStepMillis = durationMinutes * 60L * 1000L;
+        long slotStepMillis = Math.max(15, durationMinutes) * 60L * 1000L;
 
         for (long time = dayStartMillis; time + slotStepMillis <= dayEndMillis; time += slotStepMillis) {
             long slotStart = time;
             long slotEnd = time + slotStepMillis;
 
             int overlappingBookings = 0;
-            for (Booking b : existingBookings) {
-                if (slotStart < b.endTimeMillis && slotEnd > b.startTimeMillis) {
-                    overlappingBookings++;
+            if (existingBookings != null) {
+                for (Booking b : existingBookings) {
+                    if (b.status == AppointmentStatus.CANCELLED) {
+                        continue;
+                    }
+                    if (slotStart < b.endTimeMillis && slotEnd > b.startTimeMillis) {
+                        overlappingBookings++;
+                    }
                 }
             }
 

@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import com.slotsaloon.mobile.R;
+import com.slotsaloon.mobile.data.local.entity.TriageResponseEntity;
 import com.slotsaloon.mobile.data.model.AddOnService;
 import com.slotsaloon.mobile.data.model.AppointmentStatus;
 import com.slotsaloon.mobile.data.model.Booking;
@@ -17,6 +18,7 @@ import com.slotsaloon.mobile.data.model.Staff;
 import com.slotsaloon.mobile.data.repository.SalonRepository;
 import com.slotsaloon.mobile.scheduling.model.TimeSlot;
 import com.slotsaloon.mobile.security.audit.AuditLedger;
+import com.slotsaloon.mobile.ui.util.CurrencyFormatter;
 import com.slotsaloon.mobile.ui.wizard.fragments.StepAddonFragment;
 import com.slotsaloon.mobile.ui.wizard.fragments.StepBranchServiceFragment;
 import com.slotsaloon.mobile.ui.wizard.fragments.StepConfirmationFragment;
@@ -41,9 +43,12 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
     private Staff mSelectedStylist;
     private TimeSlot mSelectedSlot;
     private final List<AddOnService> mSelectedAddons = new ArrayList<>();
-    private String mCustomerName = "Senaka Wickramasinghe";
-    private String mCustomerEmail = "senaka@gmail.com";
-    private String mCustomerPhone = "+94 77 123 4567";
+    private String mCustomerName = "";
+    private String mCustomerEmail = "";
+    private String mCustomerPhone = "";
+    private boolean mPatchTestAcknowledged = false;
+    private boolean mHasWaiverSignature = false;
+    private String mWaiverSignatureBase64 = "";
 
     private StepTriageFragment mTriageFragment;
     private StepConfirmationFragment mConfirmationFragment;
@@ -57,6 +62,13 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
         mPbProgress = findViewById(R.id.pbWizardProgress);
         mBtnBack = findViewById(R.id.btnWizardBack);
         mBtnNext = findViewById(R.id.btnWizardNext);
+
+        SalonRepository repo = SalonRepository.getInstance(this);
+        mSelectedBranch = repo.getPrimaryBranch();
+        List<Service> services = repo.getServices();
+        if (!services.isEmpty()) {
+            mSelectedService = services.get(0);
+        }
 
         loadFragmentForStep(mCurrentStep);
         updateStepView();
@@ -72,12 +84,19 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
         });
 
         mBtnNext.setOnClickListener(v -> {
+            if (mCurrentStep == 1 && mSelectedService == null) {
+                Toast.makeText(this, "Please select a service to continue.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (mCurrentStep == 3 && mSelectedSlot == null) {
+                Toast.makeText(this, "Please pick an available time slot.", Toast.LENGTH_SHORT).show();
+                return;
+            }
             if (mCurrentStep == 5 && mTriageFragment != null) {
                 if (!mTriageFragment.validateTriage()) {
                     return;
                 }
             }
-
             if (mCurrentStep == 6 && mConfirmationFragment != null) {
                 if (!mConfirmationFragment.validateAndSaveCustomerInfo()) {
                     return;
@@ -156,17 +175,21 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
     }
 
     private void finalizeBooking() {
+        SalonRepository repo = SalonRepository.getInstance(this);
         long now = System.currentTimeMillis();
         long start = mSelectedSlot != null ? mSelectedSlot.startMillis : now;
-        long durationMs = (mSelectedService != null ? mSelectedService.durationMinutes : 60) * 60L * 1000L;
-        long end = start + durationMs;
+        int totalDurationMins = calculateTotalDurationMinutes();
+        long end = start + (totalDurationMins * 60L * 1000L);
 
         String branchId = mSelectedBranch != null ? mSelectedBranch.id : "br_colombo_01";
-        String staffId = mSelectedStylist != null ? mSelectedStylist.id : "st_01";
+        String staffId = mSelectedStylist != null ? mSelectedStylist.id : (
+                !repo.getStaffList().isEmpty() ? repo.getStaffList().get(0).id : "st_01"
+        );
         String serviceId = mSelectedService != null ? mSelectedService.id : "svc_01";
+        String bookingId = "bk_" + System.currentTimeMillis();
 
         Booking newBooking = new Booking(
-                "bk_" + System.currentTimeMillis(),
+                bookingId,
                 branchId,
                 staffId,
                 serviceId,
@@ -180,19 +203,41 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
                 calculateTotalPrice()
         );
 
-        // Save to central repository
-        SalonRepository.getInstance(this).addBooking(newBooking);
+        repo.addBooking(newBooking);
 
-        // Record tamper-evident audit entry
-        AuditLedger.getInstance(this).recordEvent(
-                "BOOKING_CONFIRMED",
+        // Persist clinical triage & waiver record to Room SQLite
+        String answersJson = "{\"allergyReported\":false,\"patchTestAcknowledged\":" + mPatchTestAcknowledged +
+                ",\"hasSignature\":" + mHasWaiverSignature + "}";
+        TriageResponseEntity triage = new TriageResponseEntity(
+                "tri_" + System.currentTimeMillis(),
                 mCustomerEmail,
-                newBooking.id,
-                "New appointment secured for " + mCustomerName + " - Amount: LKR " + newBooking.servicePriceLkr
+                serviceId,
+                answersJson,
+                mPatchTestAcknowledged ? 15 : 0,
+                !isPatchTestRequired() || mPatchTestAcknowledged,
+                mHasWaiverSignature,
+                System.currentTimeMillis()
         );
+        repo.recordTriageResponse(triage);
 
-        Toast.makeText(this, "🎉 Booking Confirmed! Appointment Ref: " + newBooking.id, Toast.LENGTH_LONG).show();
+        try {
+            AuditLedger.getInstance(this).recordEvent(
+                    "BOOKING_CONFIRMED",
+                    mCustomerEmail,
+                    bookingId,
+                    "Appointment confirmed for " + mCustomerName +
+                            " • Service: " + (mSelectedService != null ? mSelectedService.name : serviceId) +
+                            " • Total: " + CurrencyFormatter.formatLkr(newBooking.servicePriceLkr) +
+                            " • Waiver signed: " + mHasWaiverSignature
+            );
+        } catch (Exception ignored) {}
+
+        Toast.makeText(this, "🎉 Booking Confirmed! Ref: " + bookingId, Toast.LENGTH_LONG).show();
         finish();
+    }
+
+    public boolean isPatchTestRequired() {
+        return mSelectedService != null && mSelectedService.requiresPatchTest;
     }
 
     // State getters & setters
@@ -208,19 +253,49 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
     public void setSelectedSlot(TimeSlot slot) { mSelectedSlot = slot; }
     public TimeSlot getSelectedSlot() { return mSelectedSlot; }
 
+    public void setTriageResult(boolean patchTestAcknowledged, String signatureBase64) {
+        mPatchTestAcknowledged = patchTestAcknowledged;
+        mWaiverSignatureBase64 = signatureBase64 != null ? signatureBase64 : "";
+        mHasWaiverSignature = !mWaiverSignatureBase64.isEmpty();
+    }
+
     public void toggleAddon(AddOnService addon, boolean add) {
-        if (add && !mSelectedAddons.contains(addon)) {
+        for (int i = 0; i < mSelectedAddons.size(); i++) {
+            if (mSelectedAddons.get(i).id.equals(addon.id)) {
+                if (!add) mSelectedAddons.remove(i);
+                return;
+            }
+        }
+        if (add) {
             mSelectedAddons.add(addon);
-        } else if (!add) {
-            mSelectedAddons.remove(addon);
         }
     }
+
+    public boolean isAddonSelected(String addonId) {
+        for (AddOnService a : mSelectedAddons) {
+            if (a.id.equals(addonId)) return true;
+        }
+        return false;
+    }
+
     public List<AddOnService> getSelectedAddons() { return mSelectedAddons; }
 
     public void setCustomerDetails(String name, String email, String phone) {
         mCustomerName = name;
         mCustomerEmail = email;
         mCustomerPhone = phone;
+    }
+
+    public String getCustomerName() { return mCustomerName; }
+    public String getCustomerEmail() { return mCustomerEmail; }
+    public String getCustomerPhone() { return mCustomerPhone; }
+
+    public int calculateTotalDurationMinutes() {
+        int mins = mSelectedService != null ? mSelectedService.durationMinutes : 60;
+        for (AddOnService a : mSelectedAddons) {
+            mins += a.durationMinutes;
+        }
+        return mins;
     }
 
     public double calculateTotalPrice() {

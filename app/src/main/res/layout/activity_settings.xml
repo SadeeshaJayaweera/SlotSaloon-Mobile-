@@ -8,9 +8,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/spacing_xl">
 
-        <!-- Top Bar -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -76,6 +76,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvSettingsSalonName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
@@ -84,10 +85,21 @@
                 android:textSize="@dimen/text_size_body" />
 
             <TextView
+                android:id="@+id/tvSettingsSalonDetails"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xxs"
                 android:text="Timezone: Asia/Colombo (UTC+05:30)\nCurrency: Sri Lankan Rupee (LKR)\nPlatform Fee: 0% (Founding Partner)"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <Button
+                android:id="@+id/btnResetDemoData"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@drawable/bg_card_obsidian"
+                android:text="Restore Demo Workspace Data"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/text_size_caption" />
         </LinearLayout>

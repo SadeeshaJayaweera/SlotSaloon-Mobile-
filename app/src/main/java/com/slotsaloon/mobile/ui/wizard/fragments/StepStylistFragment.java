@@ -36,6 +36,8 @@ public class StepStylistFragment extends Fragment {
             if (getActivity() instanceof SmartBookingWizardActivity) {
                 ((SmartBookingWizardActivity) getActivity()).setSelectedStylist(null);
             }
+            mCardAnyStylist.setBackgroundResource(R.drawable.bg_card_selected);
+            if (mAdapter != null) mAdapter.setSelectedStaffId(null);
         });
 
         mRvStylists.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -43,8 +45,21 @@ public class StepStylistFragment extends Fragment {
             if (getActivity() instanceof SmartBookingWizardActivity) {
                 ((SmartBookingWizardActivity) getActivity()).setSelectedStylist(staff);
             }
+            mCardAnyStylist.setBackgroundResource(R.drawable.bg_card_obsidian);
         });
         mRvStylists.setAdapter(mAdapter);
+
+        // Restore selection highlight
+        if (getActivity() instanceof SmartBookingWizardActivity) {
+            Staff current = ((SmartBookingWizardActivity) getActivity()).getSelectedStylist();
+            if (current == null) {
+                mCardAnyStylist.setBackgroundResource(R.drawable.bg_card_selected);
+                mAdapter.setSelectedStaffId(null);
+            } else {
+                mCardAnyStylist.setBackgroundResource(R.drawable.bg_card_obsidian);
+                mAdapter.setSelectedStaffId(current.id);
+            }
+        }
 
         return view;
     }

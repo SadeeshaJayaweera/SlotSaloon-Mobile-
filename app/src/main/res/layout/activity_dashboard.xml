@@ -13,7 +13,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_xl">
 
             <!-- Salon Top Header -->
             <LinearLayout
@@ -38,6 +39,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvSalonSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Colombo Flagship • Enterprise Edition"
@@ -47,8 +49,8 @@
 
                 <Button
                     android:id="@+id/btnSettings"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_card_obsidian"
                     android:text="⚙️"
                     android:textSize="18sp" />
@@ -72,7 +74,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Total Revenue"
+                        android:text="Projected Revenue"
                         android:textColor="@color/text_secondary"
                         android:textSize="@dimen/text_size_caption" />
 
@@ -81,10 +83,19 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="LKR 48,500.00"
+                        android:text="LKR 0.00"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_size_title"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvCompletedRevenueSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxs"
+                        android:text="Collected: LKR 0.00"
+                        android:textColor="@color/status_success"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <View
@@ -111,10 +122,19 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
-                        android:text="5 Bookings"
+                        android:text="0 Bookings"
                         android:textColor="@color/status_success"
                         android:textSize="@dimen/text_size_title"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvBookingSummarySub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxs"
+                        android:text="0 completed • 0 today"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -131,7 +151,7 @@
                     android:layout_height="52dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_primary_amber"
-                    android:text="✨ Smart Booking Wizard"
+                    android:text="✨ New Booking"
                     android:textColor="@color/bg_obsidian"
                     android:textSize="@dimen/text_size_body"
                     android:textStyle="bold" />
@@ -198,7 +218,7 @@
                     android:textSize="@dimen/text_size_caption" />
             </LinearLayout>
 
-            <!-- Appointment Timeline Feed -->
+            <!-- Appointment Timeline Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -218,7 +238,7 @@
                 <Button
                     android:id="@+id/btnQuickWalkIn"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="34dp"
                     android:background="@drawable/btn_primary_amber"
                     android:paddingHorizontal="@dimen/spacing_sm"
                     android:text="+ Walk-In"
@@ -227,12 +247,116 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- Search bar -->
+            <EditText
+                android:id="@+id/etSearchBookings"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@drawable/bg_card_obsidian"
+                android:hint="Search client, phone, stylist, or service..."
+                android:inputType="text"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="@dimen/text_size_caption" />
+
+            <!-- Status Filter Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/spacing_xxs">
+
+                    <TextView
+                        android:id="@+id/chipFilterAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:background="@drawable/bg_chip_active"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:text="All"
+                        android:textColor="@color/bg_obsidian"
+                        android:textSize="@dimen/text_size_caption"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chipFilterConfirmed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:text="Confirmed"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_caption" />
+
+                    <TextView
+                        android:id="@+id/chipFilterPending"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:text="Pending"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_caption" />
+
+                    <TextView
+                        android:id="@+id/chipFilterCompleted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:text="Completed"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_caption" />
+
+                    <TextView
+                        android:id="@+id/chipFilterCancelled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:text="Cancelled"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_caption" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/tvEmptyBookings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:background="@drawable/bg_card_obsidian"
+                android:gravity="center"
+                android:padding="@dimen/spacing_lg"
+                android:text="No appointments match your filter.\nTap + Walk-In or New Booking to schedule."
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_body"
+                android:visibility="gone" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAppointments"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:clipToPadding="false" />
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

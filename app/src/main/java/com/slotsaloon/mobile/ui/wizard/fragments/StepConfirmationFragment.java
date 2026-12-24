@@ -1,19 +1,23 @@
 package com.slotsaloon.mobile.ui.wizard.fragments;
 
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.slotsaloon.mobile.R;
 import com.slotsaloon.mobile.data.model.AddOnService;
+import com.slotsaloon.mobile.scheduling.model.TimeSlot;
 import com.slotsaloon.mobile.ui.util.CurrencyFormatter;
 import com.slotsaloon.mobile.ui.wizard.SmartBookingWizardActivity;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class StepConfirmationFragment extends Fragment {
     private TextView mTvBranch;
@@ -25,6 +29,9 @@ public class StepConfirmationFragment extends Fragment {
     private EditText mEtName;
     private EditText mEtEmail;
     private EditText mEtPhone;
+
+    private final SimpleDateFormat mDateFormat = new SimpleDateFormat("EEE, MMM dd, yyyy", Locale.US);
+    private final SimpleDateFormat mTimeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
 
     @Nullable
     @Override
@@ -55,12 +62,26 @@ public class StepConfirmationFragment extends Fragment {
             mTvBranch.setText(act.getSelectedBranch().name);
         }
         if (act.getSelectedService() != null) {
-            mTvService.setText("Service: " + act.getSelectedService().name);
+            mTvService.setText("Service: " + act.getSelectedService().name +
+                    " (" + CurrencyFormatter.formatLkr(act.getSelectedService().priceLkr) + ")");
         }
         if (act.getSelectedStylist() != null) {
-            mTvStylist.setText("Stylist: " + act.getSelectedStylist().name + " (" + act.getSelectedStylist().roleTitle + ")");
+            mTvStylist.setText("Stylist: " + act.getSelectedStylist().name +
+                    " (" + act.getSelectedStylist().roleTitle + ")");
         } else {
             mTvStylist.setText("Stylist: Any Available Stylist");
+        }
+
+        int totalMins = act.calculateTotalDurationMinutes();
+        TimeSlot slot = act.getSelectedSlot();
+        if (slot != null) {
+            long endMs = slot.startMillis + (totalMins * 60L * 1000L);
+            mTvTime.setText("Time: " + mDateFormat.format(new Date(slot.startMillis)) +
+                    ", " + mTimeFormat.format(new Date(slot.startMillis)) +
+                    " – " + mTimeFormat.format(new Date(endMs)) +
+                    " (" + totalMins + " mins)");
+        } else {
+            mTvTime.setText("Time: Next available slot (" + totalMins + " mins)");
         }
 
         double total = act.calculateTotalPrice();
@@ -70,13 +91,17 @@ public class StepConfirmationFragment extends Fragment {
             StringBuilder sb = new StringBuilder("Add-Ons: ");
             for (int i = 0; i < act.getSelectedAddons().size(); i++) {
                 AddOnService a = act.getSelectedAddons().get(i);
-                sb.append(a.name);
+                sb.append(a.name).append(" (+").append(CurrencyFormatter.formatLkr(a.priceLkr)).append(")");
                 if (i < act.getSelectedAddons().size() - 1) sb.append(", ");
             }
             mTvAddons.setText(sb.toString());
         } else {
             mTvAddons.setText("Add-Ons: None");
         }
+
+        if (!act.getCustomerName().isEmpty()) mEtName.setText(act.getCustomerName());
+        if (!act.getCustomerEmail().isEmpty()) mEtEmail.setText(act.getCustomerEmail());
+        if (!act.getCustomerPhone().isEmpty()) mEtPhone.setText(act.getCustomerPhone());
     }
 
     public boolean validateAndSaveCustomerInfo() {
@@ -84,8 +109,19 @@ public class StepConfirmationFragment extends Fragment {
         String email = mEtEmail.getText().toString().trim();
         String phone = mEtPhone.getText().toString().trim();
 
-        if (name.isEmpty() || email.isEmpty() || phone.isEmpty()) {
-            Toast.makeText(requireContext(), "Please fill in all client contact details.", Toast.LENGTH_SHORT).show();
+        if (name.isEmpty()) {
+            mEtName.setError("Client name is required");
+            mEtName.requestFocus();
+            return false;
+        }
+        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            mEtEmail.setError("Enter a valid email address");
+            mEtEmail.requestFocus();
+            return false;
+        }
+        if (phone.length() < 7) {
+            mEtPhone.setError("Enter a valid phone number");
+            mEtPhone.requestFocus();
             return false;
         }
 

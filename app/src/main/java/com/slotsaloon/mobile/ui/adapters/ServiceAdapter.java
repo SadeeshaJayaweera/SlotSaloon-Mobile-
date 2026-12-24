@@ -13,16 +13,22 @@ import java.util.List;
 
 public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.ServiceViewHolder> {
     private final List<Service> mServices;
+    private String mSelectedServiceId;
 
     public interface OnServiceClickListener {
         void onServiceClick(Service service);
     }
 
-    private OnServiceClickListener mListener;
+    private final OnServiceClickListener mListener;
 
     public ServiceAdapter(List<Service> services, OnServiceClickListener listener) {
         mServices = services;
         mListener = listener;
+    }
+
+    public void setSelectedServiceId(String serviceId) {
+        mSelectedServiceId = serviceId;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -43,7 +49,14 @@ public class ServiceAdapter extends RecyclerView.Adapter<ServiceAdapter.ServiceV
 
         holder.tvPatchTestBadge.setVisibility(svc.requiresPatchTest ? View.VISIBLE : View.GONE);
 
+        boolean selected = mSelectedServiceId != null && mSelectedServiceId.equals(svc.id);
+        holder.itemView.setBackgroundResource(
+                selected ? R.drawable.bg_card_selected : R.drawable.bg_card_obsidian
+        );
+
         holder.itemView.setOnClickListener(v -> {
+            mSelectedServiceId = svc.id;
+            notifyDataSetChanged();
             if (mListener != null) {
                 mListener.onServiceClick(svc);
             }

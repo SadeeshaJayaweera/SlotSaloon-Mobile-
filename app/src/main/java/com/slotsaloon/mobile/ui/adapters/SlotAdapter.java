@@ -23,11 +23,16 @@ public class SlotAdapter extends RecyclerView.Adapter<SlotAdapter.SlotViewHolder
         void onSlotClick(TimeSlot slot);
     }
 
-    private OnSlotClickListener mListener;
+    private final OnSlotClickListener mListener;
 
     public SlotAdapter(List<TimeSlot> slots, OnSlotClickListener listener) {
         mSlots = slots;
         mListener = listener;
+    }
+
+    public void setSelectedSlotIndex(int index) {
+        mSelectedIndex = index;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -56,8 +61,10 @@ public class SlotAdapter extends RecyclerView.Adapter<SlotAdapter.SlotViewHolder
 
         holder.itemView.setOnClickListener(v -> {
             int prev = mSelectedIndex;
-            mSelectedIndex = holder.getAdapterPosition();
-            notifyItemChanged(prev);
+            int current = holder.getAdapterPosition();
+            if (current == RecyclerView.NO_POSITION) return;
+            mSelectedIndex = current;
+            if (prev >= 0) notifyItemChanged(prev);
             notifyItemChanged(mSelectedIndex);
             if (mListener != null) {
                 mListener.onSlotClick(slot);

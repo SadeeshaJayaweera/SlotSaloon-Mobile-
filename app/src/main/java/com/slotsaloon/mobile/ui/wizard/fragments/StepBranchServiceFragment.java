@@ -35,8 +35,9 @@ public class StepBranchServiceFragment extends Fragment {
         mSpBranches = view.findViewById(R.id.spBranches);
         mRvServices = view.findViewById(R.id.rvWizardServices);
 
-        mBranches = SalonRepository.getInstance(requireContext()).getBranches();
-        mServices = SalonRepository.getInstance(requireContext()).getServices();
+        SalonRepository repo = SalonRepository.getInstance(requireContext());
+        mBranches = repo.getBranches();
+        mServices = repo.getServices();
 
         setupBranchSpinner();
         setupServicesRecycler();
@@ -46,8 +47,17 @@ public class StepBranchServiceFragment extends Fragment {
 
     private void setupBranchSpinner() {
         List<String> branchNames = new ArrayList<>();
-        for (Branch b : mBranches) {
+        int preselect = 0;
+        Branch current = (getActivity() instanceof SmartBookingWizardActivity)
+                ? ((SmartBookingWizardActivity) getActivity()).getSelectedBranch()
+                : null;
+
+        for (int i = 0; i < mBranches.size(); i++) {
+            Branch b = mBranches.get(i);
             branchNames.add(b.name + " (" + b.address + ")");
+            if (current != null && b.id.equals(current.id)) {
+                preselect = i;
+            }
         }
 
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
@@ -56,6 +66,7 @@ public class StepBranchServiceFragment extends Fragment {
                 branchNames
         );
         mSpBranches.setAdapter(spinnerAdapter);
+        mSpBranches.setSelection(preselect);
 
         mSpBranches.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -79,9 +90,16 @@ public class StepBranchServiceFragment extends Fragment {
         });
         mRvServices.setAdapter(mAdapter);
 
-        // Pre-select first service if available
-        if (!mServices.isEmpty() && getActivity() instanceof SmartBookingWizardActivity) {
-            ((SmartBookingWizardActivity) getActivity()).setSelectedService(mServices.get(0));
+        if (getActivity() instanceof SmartBookingWizardActivity) {
+            SmartBookingWizardActivity act = (SmartBookingWizardActivity) getActivity();
+            Service current = act.getSelectedService();
+            if (current == null && !mServices.isEmpty()) {
+                current = mServices.get(0);
+                act.setSelectedService(current);
+            }
+            if (current != null) {
+                mAdapter.setSelectedServiceId(current.id);
+            }
         }
     }
 }
