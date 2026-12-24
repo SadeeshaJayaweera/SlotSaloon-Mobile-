@@ -62,6 +62,8 @@ public class SmartBookingWizardActivity extends AppCompatActivity {
         mPbProgress = findViewById(R.id.pbWizardProgress);
         mBtnBack = findViewById(R.id.btnWizardBack);
         mBtnNext = findViewById(R.id.btnWizardNext);
+        Button btnClose = findViewById(R.id.btnWizardClose);
+        btnClose.setOnClickListener(v -> finish());
 
         SalonRepository repo = SalonRepository.getInstance(this);
         mSelectedBranch = repo.getPrimaryBranch();

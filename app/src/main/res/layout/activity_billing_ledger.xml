@@ -14,6 +14,16 @@
         android:paddingHorizontal="@dimen/spacing_md"
         android:orientation="horizontal">
 
+        <Button
+            android:id="@+id/btnLedgerBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:background="@drawable/btn_secondary_surface"
+            android:text="←"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp" />
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -27,13 +37,19 @@
             android:id="@+id/tvLedgerCountBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_obsidian"
-            android:paddingHorizontal="@dimen/spacing_sm"
+            android:background="@drawable/bg_badge_primary"
+            android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"
             android:text="0 entries"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_size_caption" />
+            android:textColor="@color/accent_gold"
+            android:textSize="@dimen/text_size_caption"
+            android:textStyle="bold" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
 
     <!-- Summary KPI Row -->
     <LinearLayout

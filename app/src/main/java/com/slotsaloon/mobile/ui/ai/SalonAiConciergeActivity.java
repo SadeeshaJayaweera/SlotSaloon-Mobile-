@@ -33,6 +33,8 @@ public class SalonAiConciergeActivity extends AppCompatActivity {
         mEtQuery = findViewById(R.id.etAiQuery);
         mBtnSend = findViewById(R.id.btnSendAiQuery);
         Button btnBookNow = findViewById(R.id.btnAiOpenWizard);
+        Button btnBack = findViewById(R.id.btnAiBack);
+        btnBack.setOnClickListener(v -> finish());
 
         TextView chipPricing = findViewById(R.id.chipPromptPricing);
         TextView chipStylists = findViewById(R.id.chipPromptStylists);

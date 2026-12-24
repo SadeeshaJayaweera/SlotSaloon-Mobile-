@@ -40,7 +40,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="@dimen/spacing_xl"
-            android:background="@drawable/bg_card_obsidian"
+            android:background="@drawable/bg_input_field"
             android:hint="@string/email_hint"
             android:inputType="textEmailAddress"
             android:paddingHorizontal="@dimen/spacing_md"
@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="@dimen/spacing_md"
-            android:background="@drawable/bg_card_obsidian"
+            android:background="@drawable/bg_input_field"
             android:hint="@string/password_hint"
             android:inputType="textPassword"
             android:paddingHorizontal="@dimen/spacing_md"
@@ -74,7 +74,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="@dimen/spacing_md"
-            android:background="@drawable/bg_card_obsidian"
+            android:background="@drawable/btn_outline_amber"
             android:text="@string/btn_biometric_login"
             android:textColor="@color/accent_gold" />
 
@@ -83,7 +83,7 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="@dimen/spacing_sm"
-            android:background="@drawable/bg_card_obsidian"
+            android:background="@drawable/btn_secondary_surface"
             android:text="Quick Demo: The Crown Saloon"
             android:textColor="@color/status_success"
             android:textSize="@dimen/text_size_caption" />

@@ -11,8 +11,18 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/bg_card_dark"
         android:gravity="center_vertical"
-        android:paddingHorizontal="@dimen/spacing_md"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_md">
+
+        <Button
+            android:id="@+id/btnServicesBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:background="@drawable/btn_secondary_surface"
+            android:text="←"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="0dp"
@@ -29,16 +39,110 @@
             android:layout_height="36dp"
             android:background="@drawable/btn_primary_amber"
             android:paddingHorizontal="@dimen/spacing_md"
-            android:text="+ Add Service"
+            android:text="+ Add"
             android:textColor="@color/bg_obsidian"
             android:textSize="@dimen/text_size_caption"
             android:textStyle="bold" />
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
+
+    <!-- Category Filter Chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingTop="@dimen/spacing_md"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipSvcAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_chip_active"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="All"
+                android:textColor="@color/bg_obsidian"
+                android:textSize="@dimen/text_size_caption"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chipSvcStyling"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_chip_inactive"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="Styling"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <TextView
+                android:id="@+id/chipSvcColoring"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_chip_inactive"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="Coloring"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <TextView
+                android:id="@+id/chipSvcTreatments"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_chip_inactive"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="Treatments"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+
+            <TextView
+                android:id="@+id/chipSvcSpa"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_inactive"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="Spa"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_caption" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tvEmptyServices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_md"
+        android:background="@drawable/bg_card_obsidian"
+        android:gravity="center"
+        android:padding="@dimen/spacing_lg"
+        android:text="No services in this category.\nTap + Add to create one."
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_size_body"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvServiceCatalog"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:padding="@dimen/spacing_md" />
 </LinearLayout>

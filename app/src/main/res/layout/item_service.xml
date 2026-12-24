@@ -17,12 +17,12 @@
             android:id="@+id/tvServiceCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_obsidian"
-            android:paddingHorizontal="@dimen/spacing_sm"
-            android:paddingVertical="@dimen/spacing_xxs"
+            android:background="@drawable/bg_badge_primary"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:text="COLORING"
             android:textColor="@color/accent_gold"
-            android:textSize="@dimen/text_size_caption"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <View
@@ -34,9 +34,13 @@
             android:id="@+id/tvPatchTestBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_warning"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:text="⚠️ 48h Patch Test"
             android:textColor="@color/status_warning"
-            android:textSize="@dimen/text_size_caption"
+            android:textSize="11sp"
+            android:textStyle="bold"
             android:visibility="visible" />
     </LinearLayout>
 

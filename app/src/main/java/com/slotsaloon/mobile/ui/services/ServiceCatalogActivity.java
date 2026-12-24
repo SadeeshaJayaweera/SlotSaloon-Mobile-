@@ -1,12 +1,15 @@
 package com.slotsaloon.mobile.ui.services;
 
 import android.app.AlertDialog;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -23,8 +26,11 @@ import java.util.Locale;
 public class ServiceCatalogActivity extends AppCompatActivity {
     private RecyclerView mRvServices;
     private Button mBtnAddService;
+    private TextView mTvEmpty;
+    private TextView mChipAll, mChipStyling, mChipColoring, mChipTreatments, mChipSpa;
     private ServiceAdapter mAdapter;
     private List<Service> mServices;
+    private String mCategoryFilter = "ALL";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +39,21 @@ public class ServiceCatalogActivity extends AppCompatActivity {
 
         mRvServices = findViewById(R.id.rvServiceCatalog);
         mBtnAddService = findViewById(R.id.btnAddService);
+        mTvEmpty = findViewById(R.id.tvEmptyServices);
+        Button btnBack = findViewById(R.id.btnServicesBack);
+        btnBack.setOnClickListener(v -> finish());
+
+        mChipAll = findViewById(R.id.chipSvcAll);
+        mChipStyling = findViewById(R.id.chipSvcStyling);
+        mChipColoring = findViewById(R.id.chipSvcColoring);
+        mChipTreatments = findViewById(R.id.chipSvcTreatments);
+        mChipSpa = findViewById(R.id.chipSvcSpa);
+
+        mChipAll.setOnClickListener(v -> setCategoryFilter("ALL"));
+        mChipStyling.setOnClickListener(v -> setCategoryFilter("Styling"));
+        mChipColoring.setOnClickListener(v -> setCategoryFilter("Coloring"));
+        mChipTreatments.setOnClickListener(v -> setCategoryFilter("Treatments"));
+        mChipSpa.setOnClickListener(v -> setCategoryFilter("Spa"));
 
         mRvServices.setLayoutManager(new LinearLayoutManager(this));
         loadServiceData();
@@ -40,9 +61,36 @@ public class ServiceCatalogActivity extends AppCompatActivity {
         mBtnAddService.setOnClickListener(v -> showServiceDialog(null));
     }
 
+    private void setCategoryFilter(String category) {
+        mCategoryFilter = category;
+        styleChip(mChipAll, "ALL".equals(category));
+        styleChip(mChipStyling, "Styling".equals(category));
+        styleChip(mChipColoring, "Coloring".equals(category));
+        styleChip(mChipTreatments, "Treatments".equals(category));
+        styleChip(mChipSpa, "Spa".equals(category));
+        applyFilter();
+    }
+
+    private void styleChip(TextView chip, boolean active) {
+        chip.setBackgroundResource(active ? R.drawable.bg_chip_active : R.drawable.bg_chip_inactive);
+        chip.setTextColor(Color.parseColor(active ? "#0B1120" : "#94A3B8"));
+    }
+
     private void loadServiceData() {
         mServices = SalonRepository.getInstance(this).getServices();
-        mAdapter = new ServiceAdapter(mServices, this::showServiceDialog);
+        applyFilter();
+    }
+
+    private void applyFilter() {
+        java.util.ArrayList<Service> filtered = new java.util.ArrayList<>();
+        for (Service s : mServices) {
+            if ("ALL".equals(mCategoryFilter) ||
+                    (s.category != null && s.category.equalsIgnoreCase(mCategoryFilter))) {
+                filtered.add(s);
+            }
+        }
+        mTvEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+        mAdapter = new ServiceAdapter(filtered, this::showServiceDialog);
         mRvServices.setAdapter(mAdapter);
     }
 

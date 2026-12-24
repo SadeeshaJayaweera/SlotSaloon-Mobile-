@@ -253,7 +253,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:background="@drawable/bg_card_obsidian"
+                android:background="@drawable/bg_input_field"
                 android:hint="Search client, phone, stylist, or service..."
                 android:inputType="text"
                 android:paddingHorizontal="@dimen/spacing_md"

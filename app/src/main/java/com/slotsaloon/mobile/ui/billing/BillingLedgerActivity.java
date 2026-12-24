@@ -1,6 +1,7 @@
 package com.slotsaloon.mobile.ui.billing;
 
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,6 +23,8 @@ public class BillingLedgerActivity extends AppCompatActivity {
         TextView tvGross = findViewById(R.id.tvLedgerGrossRevenue);
         TextView tvWaived = findViewById(R.id.tvLedgerWaivedFees);
         RecyclerView rvLedger = findViewById(R.id.rvLedgerTransactions);
+        Button btnBack = findViewById(R.id.btnLedgerBack);
+        btnBack.setOnClickListener(v -> finish());
 
         SalonRepository repo = SalonRepository.getInstance(this);
         List<BillingLedgerEntry> entries = repo.getLedgerEntries();

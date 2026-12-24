@@ -63,12 +63,16 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         holder.tvStatus.setText(status.name());
         if (status == AppointmentStatus.CONFIRMED) {
             holder.tvStatus.setTextColor(Color.parseColor("#10B981"));
+            holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_success);
         } else if (status == AppointmentStatus.COMPLETED) {
             holder.tvStatus.setTextColor(Color.parseColor("#3B82F6"));
+            holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_info);
         } else if (status == AppointmentStatus.CANCELLED) {
             holder.tvStatus.setTextColor(Color.parseColor("#EF4444"));
+            holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_danger);
         } else {
             holder.tvStatus.setTextColor(Color.parseColor("#F59E0B"));
+            holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_warning);
         }
 
         holder.itemView.setOnClickListener(v -> {

@@ -2,10 +2,14 @@ package com.slotsaloon.mobile.ui.staff;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,8 +26,11 @@ import java.util.Locale;
 public class StaffListActivity extends AppCompatActivity {
     private RecyclerView mRvStaff;
     private Button mBtnAddStaff;
+    private EditText mEtSearch;
+    private TextView mTvEmpty;
     private StaffAdapter mAdapter;
     private List<Staff> mStaffList;
+    private String mSearchQuery = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,8 +39,21 @@ public class StaffListActivity extends AppCompatActivity {
 
         mRvStaff = findViewById(R.id.rvStaffList);
         mBtnAddStaff = findViewById(R.id.btnAddStylist);
+        mEtSearch = findViewById(R.id.etSearchStaff);
+        mTvEmpty = findViewById(R.id.tvEmptyStaff);
+        Button btnBack = findViewById(R.id.btnStaffBack);
+        btnBack.setOnClickListener(v -> finish());
 
         mRvStaff.setLayoutManager(new LinearLayoutManager(this));
+        mEtSearch.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                mSearchQuery = s != null ? s.toString().trim().toLowerCase(Locale.US) : "";
+                applyFilter();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
         loadStaffData();
 
         mBtnAddStaff.setOnClickListener(v -> showStaffDialog(null));
@@ -41,7 +61,25 @@ public class StaffListActivity extends AppCompatActivity {
 
     private void loadStaffData() {
         mStaffList = SalonRepository.getInstance(this).getStaffList();
-        mAdapter = new StaffAdapter(mStaffList, this::showStaffDialog);
+        applyFilter();
+    }
+
+    private void applyFilter() {
+        java.util.ArrayList<Staff> filtered = new java.util.ArrayList<>();
+        for (Staff st : mStaffList) {
+            if (mSearchQuery.isEmpty()) {
+                filtered.add(st);
+            } else {
+                String hay = ((st.name != null ? st.name : "") + " " +
+                        (st.roleTitle != null ? st.roleTitle : "") + " " +
+                        (st.email != null ? st.email : "")).toLowerCase(Locale.US);
+                if (hay.contains(mSearchQuery)) {
+                    filtered.add(st);
+                }
+            }
+        }
+        mTvEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+        mAdapter = new StaffAdapter(filtered, this::showStaffDialog);
         mRvStaff.setAdapter(mAdapter);
     }
 

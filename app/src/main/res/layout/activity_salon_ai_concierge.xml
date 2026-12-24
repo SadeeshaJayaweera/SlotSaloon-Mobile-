@@ -14,11 +14,21 @@
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/spacing_md">
 
+        <Button
+            android:id="@+id/btnAiBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:background="@drawable/btn_secondary_surface"
+            android:text="←"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp" />
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="SlotSaloon AI Concierge 🤖"
+            android:text="AI Concierge 🤖"
             android:textColor="@color/accent_gold"
             android:textSize="@dimen/text_size_subheading"
             android:textStyle="bold" />
@@ -34,6 +44,11 @@
             android:textSize="@dimen/text_size_caption"
             android:textStyle="bold" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvChatMessages"
