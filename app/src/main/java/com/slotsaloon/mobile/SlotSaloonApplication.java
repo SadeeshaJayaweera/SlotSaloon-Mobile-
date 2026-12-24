@@ -2,12 +2,20 @@ package com.slotsaloon.mobile;
 
 import android.app.Application;
 import android.util.Log;
-import com.slotsaloon.mobile.security.crypto.KeyManager;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 import com.slotsaloon.mobile.security.audit.AuditLedger;
+import com.slotsaloon.mobile.security.crypto.KeyManager;
+import com.slotsaloon.mobile.workers.OfflineQueueWorker;
+import com.slotsaloon.mobile.workers.PatchTestReminderWorker;
+import java.util.concurrent.TimeUnit;
 
 /**
  * SlotSaloonApplication — Enterprise Android Application entrypoint.
- * Bootstraps the hardware KeyStore, audit ledger, and local telemetry.
+ * Bootstraps the hardware KeyStore, audit ledger, and periodic background sync workers.
  */
 public class SlotSaloonApplication extends Application {
     private static final String TAG = "SlotSaloonApp";
@@ -20,14 +28,34 @@ public class SlotSaloonApplication extends Application {
         Log.i(TAG, "Initializing SlotSaloon Enterprise Mobile Operating System v3.0.0");
 
         try {
-            // Pre-warm Keystore master keys
             KeyManager.getInstance(this).initializeMasterKey();
-            // Verify Merkle audit chain integrity
             AuditLedger.getInstance(this).verifyLedgerIntegrity();
-            Log.i(TAG, "Security subsystem initialized successfully.");
+            scheduleBackgroundWorkers();
+            Log.i(TAG, "Security subsystem and WorkManager sync initialized.");
         } catch (Exception e) {
-            Log.e(TAG, "Security initialization error: " + e.getMessage(), e);
+            Log.e(TAG, "Initialization error: " + e.getMessage(), e);
         }
+    }
+
+    private void scheduleBackgroundWorkers() {
+        Constraints networkConstraints = new Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .build();
+
+        PeriodicWorkRequest offlineSync = new PeriodicWorkRequest.Builder(
+                OfflineQueueWorker.class, 15, TimeUnit.MINUTES)
+                .setConstraints(networkConstraints)
+                .build();
+
+        PeriodicWorkRequest patchReminders = new PeriodicWorkRequest.Builder(
+                PatchTestReminderWorker.class, 6, TimeUnit.HOURS)
+                .build();
+
+        WorkManager wm = WorkManager.getInstance(this);
+        wm.enqueueUniquePeriodicWork(
+                "slotsaloon_offline_sync", ExistingPeriodicWorkPolicy.KEEP, offlineSync);
+        wm.enqueueUniquePeriodicWork(
+                "slotsaloon_patch_test_reminders", ExistingPeriodicWorkPolicy.KEEP, patchReminders);
     }
 
     public static SlotSaloonApplication getInstance() {

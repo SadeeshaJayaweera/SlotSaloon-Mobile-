@@ -1,0 +1,14 @@
+{
+  "name": "slotsaloon-backend",
+  "version": "3.0.0",
+  "description": "Zero-dependency production REST API backend for SlotSaloon Mobile (Enterprise Salon OS)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
